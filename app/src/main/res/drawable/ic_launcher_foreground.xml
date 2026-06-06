@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Writing Document Sheet -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,24 h44 a6,6 0 0 1 6,6 v48 a6,6 0 0 1 -6,6 h-44 a6,6 0 0 1 -6,-6 v-48 a6,6 0 0 1 6,-6 Z" />
+
+    <!-- Markdown Logo Symbol 'M' inside sheet -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M38,36 h6 v12 l6,-8 l6,8 v-12 h6 v24 h-6 l-6,-8 l-6,8 h-6 Z" />
+
+    <!-- Down Arrow Symbol '↓' inside sheet representing Markdown -->
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M66,42 h10 v6 h-10 Z M71,48 l-5,6 l-5,-6 h3 v-10 h4 v10 Z" />
+</vector>

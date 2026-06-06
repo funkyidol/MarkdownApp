@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.MarkdownApp" parent="Theme.MaterialComponents.Light" />
+</resources>
