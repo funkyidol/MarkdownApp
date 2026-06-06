@@ -87,7 +87,7 @@ fun Sidebar(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "MarkdownApp",
+                        text = "MarKmpDown",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -262,15 +262,8 @@ fun FolderExplorer(
 
     // Dialogs
     showNewFileDialogForDir?.let { dir ->
-        InputDialog(
-            title = "New Markdown File",
-            hint = "filename.md",
-            onDismiss = { showNewFileDialogForDir = null },
-            onConfirm = { name ->
-                viewModel.createFile(dir, name)
-                showNewFileDialogForDir = null
-            }
-        )
+        viewModel.createNewUntitledDocument(dir)
+        showNewFileDialogForDir = null
     }
 
     showNewFolderDialogForDir?.let { dir ->
@@ -347,7 +340,7 @@ fun FileTreeItem(
                 .padding(end = 4.dp)
                 .clip(MaterialTheme.shapes.small)
                 .background(
-                    if (isActive) MaterialTheme.colorScheme.secondaryContainer
+                    if (isActive) MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
                     else MaterialTheme.colorScheme.surfaceContainerLow
                 )
                 .combinedClickable(
@@ -376,7 +369,7 @@ fun FileTreeItem(
                 },
                 contentDescription = null,
                 tint = when {
-                    isActive -> MaterialTheme.colorScheme.onSecondaryContainer
+                    isActive -> MaterialTheme.colorScheme.primary
                     isDirectory -> MaterialTheme.colorScheme.primary
                     else -> MaterialTheme.colorScheme.onSurfaceVariant
                 },
@@ -388,8 +381,8 @@ fun FileTreeItem(
             Text(
                 text = file.name,
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (isActive) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
+                fontWeight = if (isActive) FontWeight.Medium else FontWeight.Normal,
+                color = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)

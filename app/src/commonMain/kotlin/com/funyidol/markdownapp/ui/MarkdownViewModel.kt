@@ -258,6 +258,32 @@ class MarkdownViewModel : ViewModel() {
         }
     }
 
+    fun createNewUntitledDocument(parentDir: File) {
+        viewModelScope.launch(Dispatchers.IO) {
+            var index = 1
+            var newFile: File
+            do {
+                val name = "untitled$index"
+                newFile = File(parentDir, "$name.md")
+                index++
+            } while (newFile.exists() || openDocuments.any { it.file.absolutePath == newFile.absolutePath })
+
+            val displayName = "untitled${index - 1}"
+            val initialContent = "# $displayName\n\nWrite your content here..."
+            LocalFileManager.createFile(parentDir, newFile.name, initialContent)
+            refreshFileSystem()
+            selectFile(newFile)
+
+            // Ensure parent is expanded
+            var current = parentDir
+            val workspacePath = workspaceDir?.absolutePath ?: ""
+            while (current.absolutePath != workspacePath && current.absolutePath.startsWith(workspacePath)) {
+                expandedFolders = expandedFolders + current.absolutePath
+                current = current.parentFile ?: break
+            }
+        }
+    }
+
     fun createNewTempDocument() {
         val workspace = workspaceDir ?: return
         viewModelScope.launch(Dispatchers.IO) {
