@@ -7,29 +7,29 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
 private val DarkColorScheme = darkColorScheme(
-    primary = OceanPrimaryDark,
-    secondary = OceanSecondaryDark,
-    tertiary = OceanTertiaryDark,
-    background = BackgroundDark,
-    surface = SurfaceDark,
-    surfaceContainerLow = SurfaceContainerLowDark,
-    onPrimary = OnPrimaryDark,
-    onSecondary = OnSecondaryDark,
-    onBackground = OnBackgroundDark,
-    onSurface = OnSurfaceDark
+    primary = InkBlueDark,
+    secondary = MarginTealDark,
+    tertiary = HighlighterAmberDark,
+    background = PageBgDark,
+    surface = CardSurfaceDark,
+    surfaceContainerLow = SidebarBgDark,
+    onPrimary = OnInkBlueDark,
+    onSecondary = OnMarginTealDark,
+    onBackground = OnPageBgDark,
+    onSurface = OnCardSurfaceDark
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = OceanPrimaryLight,
-    secondary = OceanSecondaryLight,
-    tertiary = OceanTertiaryLight,
-    background = BackgroundLight,
-    surface = SurfaceLight,
-    surfaceContainerLow = SurfaceContainerLowLight,
-    onPrimary = OnPrimaryLight,
-    onSecondary = OnSecondaryLight,
-    onBackground = OnBackgroundLight,
-    onSurface = OnSurfaceLight
+    primary = InkBlueLight,
+    secondary = MarginTealLight,
+    tertiary = HighlighterAmberLight,
+    background = PageBgLight,
+    surface = CardSurfaceLight,
+    surfaceContainerLow = SidebarBgLight,
+    onPrimary = OnInkBlueLight,
+    onSecondary = OnMarginTealLight,
+    onBackground = OnPageBgLight,
+    onSurface = OnCardSurfaceLight
 )
 
 @Composable
