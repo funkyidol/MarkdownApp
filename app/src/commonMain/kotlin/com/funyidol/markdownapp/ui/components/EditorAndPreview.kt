@@ -63,7 +63,7 @@ fun EditorAndPreview(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "Welcome to MarkdownApp",
+                    text = "Welcome to MarKmpDown",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground

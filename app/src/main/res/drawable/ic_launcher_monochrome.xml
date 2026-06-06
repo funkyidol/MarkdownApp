@@ -9,35 +9,28 @@
       android:translateX="19.932352"
       android:translateY="19.932352">
 
-      <!-- MK Monogram: M right stem doubles as K vertical -->
-      <!-- M left stem -->
+      <!-- M — single continuous stroke: bottom-left → top-left → center → top-right → bottom-right -->
       <path
-          android:pathData="M30,24 L30,84"
-          android:strokeWidth="8"
-          android:strokeColor="#FFFFFF"
-          android:strokeLineCap="round" />
-      <!-- M diagonal -->
-      <path
-          android:pathData="M30,24 L44,54 L58,24"
+          android:pathData="M18,88 L18,16 L35,58 L52,16 L52,88"
           android:strokeWidth="8"
           android:strokeColor="#FFFFFF"
           android:strokeLineCap="round"
           android:strokeLineJoin="round" />
-      <!-- M right stem + K vertical (shared) -->
+      <!-- K vertical stem -->
       <path
-          android:pathData="M58,24 L58,84"
+          android:pathData="M62,16 L62,88"
           android:strokeWidth="8"
           android:strokeColor="#FFFFFF"
           android:strokeLineCap="round" />
       <!-- K upper diagonal -->
       <path
-          android:pathData="M58,42 L78,24"
+          android:pathData="M62,36 L84,16"
           android:strokeWidth="8"
           android:strokeColor="#FFFFFF"
           android:strokeLineCap="round" />
       <!-- K lower diagonal -->
       <path
-          android:pathData="M58,62 L78,84"
+          android:pathData="M62,68 L84,88"
           android:strokeWidth="8"
           android:strokeColor="#FFFFFF"
           android:strokeLineCap="round" />
