@@ -29,7 +29,7 @@ object LocalFileManager {
     private suspend fun createDefaultFiles(workspaceDir: File) = withContext(Dispatchers.IO) {
         val welcomeFile = File(workspaceDir, "Welcome.md")
         welcomeFile.writeText(
-            """# Welcome to MarkdownApp!
+            """# Welcome to MarKmpDown!
             |
             |This is a powerful Markdown editor built with **Compose Multiplatform** and **Material 3**.
             |

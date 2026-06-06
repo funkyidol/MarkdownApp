@@ -9,9 +9,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import org.jetbrains.skia.Image
 import com.funyidol.markdownapp.data.LocalFileManager
 import com.funyidol.markdownapp.ui.MarkdownViewModel
 import com.funyidol.markdownapp.utils.CrashReporter
@@ -42,9 +45,22 @@ fun main() = application {
         }
     }
 
+    val iconPainter = remember {
+        try {
+            val iconStream = javaClass.classLoader.getResourceAsStream("markmpdown_1024.png")
+            iconStream?.use { stream ->
+                val skiaImage = Image.makeFromEncoded(stream.readBytes())
+                BitmapPainter(skiaImage.toComposeImageBitmap())
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     Window(
         onCloseRequest = ::exitApplication,
-        title = "MarkdownApp",
+        title = "MarKmpDown",
+        icon = iconPainter,
         state = rememberWindowState(width = 1200.dp, height = 800.dp)
     ) {
         MarkdownAppTheme {

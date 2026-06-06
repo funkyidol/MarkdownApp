@@ -123,6 +123,7 @@ compose.desktop {
             vendor = "FunYidol"
             macOS {
                 bundleID = "com.funyidol.markdownapp"
+                iconFile.set(project.file("src/desktopMain/resources/MarKmpDown.icns"))
             }
         }
     }
